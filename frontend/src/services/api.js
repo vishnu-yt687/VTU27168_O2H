@@ -1,23 +1,50 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:5000/api/tasks';
+const API_URL = 'http://localhost:5000/api';
 
-export const getTasks = async () => {
-  const response = await axios.get(API_URL);
+const apiClient = axios.create({
+  baseURL: API_URL
+});
+
+apiClient.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+export const loginUser = async (credentials) => {
+  const response = await apiClient.post('/auth/login', credentials);
+  return response.data;
+};
+
+export const registerUser = async (credentials) => {
+  const response = await apiClient.post('/auth/register', credentials);
+  return response.data;
+};
+
+export const getTasks = async (params) => {
+  const response = await apiClient.get('/tasks', { params });
+  return response.data;
+};
+
+export const getTaskStats = async () => {
+  const response = await apiClient.get('/tasks/stats');
   return response.data;
 };
 
 export const createTask = async (taskData) => {
-  const response = await axios.post(API_URL, taskData);
+  const response = await apiClient.post('/tasks', taskData);
   return response.data;
 };
 
 export const updateTaskStatus = async (id, status) => {
-  const response = await axios.put(`${API_URL}/${id}`, { status });
+  const response = await apiClient.put(`/tasks/${id}`, { status });
   return response.data;
 };
 
 export const deleteTask = async (id) => {
-  const response = await axios.delete(`${API_URL}/${id}`);
+  const response = await apiClient.delete(`/tasks/${id}`);
   return response.data;
 };

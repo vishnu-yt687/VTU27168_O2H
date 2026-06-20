@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createTask } from '../services/api';
+import { Loader2, CheckSquare } from 'lucide-react';
 
 export default function AddTask() {
   const navigate = useNavigate();
@@ -40,82 +41,101 @@ export default function AddTask() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 sm:p-8">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Create New Task</h1>
-        
-        {error && (
-          <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg text-red-700 dark:text-red-400 text-sm">
-            {error}
-          </div>
-        )}
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
+      {/* Page Header */}
+      <div className="mb-8">
+        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Create New Task</h1>
+        <p className="text-slate-500 dark:text-slate-400 font-medium mt-1">Fill in the details below to add a new task to your board</p>
+      </div>
+
+      {/* Card */}
+      <div className="bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 p-8">
         <form onSubmit={handleSubmit} className="space-y-6">
+
+          {error && (
+            <div className="flex items-center gap-3 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl">
+              <div className="w-2 h-2 rounded-full bg-red-500 flex-shrink-0"></div>
+              <p className="text-red-600 dark:text-red-400 text-sm font-medium">{error}</p>
+            </div>
+          )}
+
+          {/* Title */}
           <div>
-            <label htmlFor="title" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
               Task Title <span className="text-red-500">*</span>
             </label>
             <input
               type="text"
-              id="title"
               name="title"
               value={formData.title}
               onChange={handleChange}
-              className="w-full px-4 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-gray-900 dark:text-white outline-none transition-shadow"
-              placeholder="e.g., Build Login Page"
+              className="w-full bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary dark:focus:border-indigo-500 transition-all text-slate-900 dark:text-white placeholder-slate-400"
+              placeholder="e.g., Redesign the landing page"
+              autoFocus
             />
           </div>
 
+          {/* Description */}
           <div>
-            <label htmlFor="description" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Description <span className="text-red-500">*</span>
-            </label>
+            <div className="flex justify-between items-center mb-2">
+              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
+                Description <span className="text-red-500">*</span>
+              </label>
+              <span className={`text-xs font-semibold px-2 py-1 rounded-full ${
+                formData.description.length === 0 ? 'bg-slate-100 text-slate-400 dark:bg-slate-700 dark:text-slate-400' :
+                formData.description.length < 20 ? 'bg-red-100 text-red-500 dark:bg-red-900/30 dark:text-red-400' :
+                'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400'
+              }`}>
+                {formData.description.length} / 20 min
+              </span>
+            </div>
             <textarea
-              id="description"
               name="description"
-              rows="4"
+              rows="5"
               value={formData.description}
               onChange={handleChange}
-              className="w-full px-4 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-gray-900 dark:text-white outline-none transition-shadow resize-none"
-              placeholder="Detailed description of the task (min 20 characters)"
+              className="w-full bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary dark:focus:border-indigo-500 transition-all text-slate-900 dark:text-white placeholder-slate-400 resize-none"
+              placeholder="Provide details about the task requirements..."
             ></textarea>
-            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-              {formData.description.length}/20 min characters
-            </p>
           </div>
 
+          {/* Status */}
           <div>
-            <label htmlFor="status" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Initial Status
-            </label>
+            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Initial Status</label>
             <select
-              id="status"
               name="status"
               value={formData.status}
               onChange={handleChange}
-              className="w-full px-4 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-gray-900 dark:text-white outline-none transition-shadow"
+              className="w-full bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary dark:focus:border-indigo-500 transition-all text-slate-900 dark:text-white cursor-pointer"
             >
-              <option value="Pending">Pending</option>
-              <option value="In Progress">In Progress</option>
+              <option value="Pending">⏳ Pending</option>
+              <option value="In Progress">⚡ In Progress</option>
             </select>
           </div>
 
-          <div className="pt-4 flex justify-end">
+          {/* Action Buttons */}
+          <div className="flex items-center justify-end gap-4 pt-4 border-t border-slate-100 dark:border-slate-700">
             <button
               type="button"
               onClick={() => navigate('/')}
-              className="px-6 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors mr-4"
+              className="px-6 py-3 rounded-xl border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className={`px-6 py-2.5 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors focus:ring-4 focus:ring-indigo-500/50 ${loading ? 'opacity-70 cursor-not-allowed' : ''}`}
+              className="px-8 py-3 rounded-xl bg-primary hover:bg-primaryHover text-white font-bold shadow-lg shadow-primary/25 transition-all flex items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
             >
-              {loading ? 'Creating...' : 'Create Task'}
+              {loading
+                ? <Loader2 className="w-5 h-5 animate-spin" />
+                : <CheckSquare className="w-5 h-5" />
+              }
+              {loading ? 'Creating...' : 'Add Task'}
             </button>
           </div>
+
         </form>
       </div>
     </div>
