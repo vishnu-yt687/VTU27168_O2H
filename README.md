@@ -49,3 +49,15 @@ To run the automated backend tests:
 cd backend
 npm test
 ```
+
+## Repository
+This repository is published at https://github.com/vishnu-yt687/VTU27168_O2H
+
+## Quick Start
+- Clone the repo:
+
+```bash
+git clone https://github.com/vishnu-yt687/VTU27168_O2H.git
+```
+- Follow the Backend and Frontend setup sections above to run the project locally.
+
