@@ -1,41 +1,38 @@
 # Mini Project Management Portal
 
-A simple web application to manage project tasks, featuring a React frontend and a Node.js + Express backend.
+A full-stack web application to manage project tasks, featuring a React frontend, Node.js + Express backend, and a MySQL database.
 
-## Features
-
-- View all tasks on a responsive dashboard
-- Filter tasks by status (All, Pending, In Progress, Completed)
-- Create new tasks with title, description, and status
-- Mark tasks as completed
-- Delete tasks
-- Dark mode toggle
-- Mobile-friendly, modern UI using Tailwind CSS
+## Advanced Features Implemented
+- **JWT Authentication**: Secure User Registration and Login.
+- **Task Isolation**: Users can only see and manage their own tasks.
+- **Search & Pagination**: Find tasks by keyword and navigate through pages.
+- **Sorting**: Order tasks by newest or oldest.
+- **Dashboard Stats**: Real-time counter of Total, Pending, and Completed tasks.
+- **Unit Testing**: Complete backend test suite using Jest and Supertest.
 
 ## Tech Stack
-
-- **Frontend**: React (Vite), React Router, Tailwind CSS, Axios, Lucide React (icons)
-- **Backend**: Node.js, Express, SQLite (using standard SQL syntax), CORS
+- **Frontend**: React (Vite), React Router, Tailwind CSS (via CDN for stability), Axios
+- **Backend**: Node.js, Express, MySQL2, JSONWebToken, BcryptJS
+- **Testing**: Jest, Supertest
 
 ## Setup Instructions
 
-### Prerequisites
-- Node.js (v14 or higher)
-- npm or yarn
-
-### 1. Clone the Repository
-```bash
-git clone <your-repository-url>
-cd project-management-portal
-```
+### 1. Database Setup (MySQL)
+1. Open **MySQL Workbench** or your preferred SQL client.
+2. Open the `setup.sql` file located in the root directory.
+3. Run the script to create the `project_portal` database and the `users` and `tasks` tables.
 
 ### 2. Backend Setup
 ```bash
 cd backend
 npm install
-npm start
 ```
-The backend server will start on `http://localhost:5000`. It uses SQLite, so a `database.sqlite` file will be created automatically in the backend directory. You do not need to install MongoDB or MySQL.
+Next, verify the `backend/.env` file. Update `DB_HOST`, `DB_USER`, and `DB_PASSWORD` if your local MySQL setup differs from the default `root`/`password`.
+
+Start the server:
+```bash
+node server.js
+```
 
 ### 3. Frontend Setup
 Open a new terminal window/tab:
@@ -46,51 +43,9 @@ npm run dev
 ```
 The React application will be accessible at `http://localhost:5173`.
 
-## API Documentation
-
-The backend exposes the following REST API endpoints:
-
-### GET `/api/tasks`
-Returns a list of all tasks, ordered by creation date descending.
-- **Response**: `[ { id: 1, title: '...', description: '...', status: 'Pending', created_at: '...' } ]`
-
-### POST `/api/tasks`
-Creates a new task.
-- **Request Body**:
-  ```json
-  {
-    "title": "Build Login Page",
-    "description": "Create a responsive login page",
-    "status": "Pending"
-  }
-  ```
-- **Response**: `201 Created` with the newly created task object.
-
-### PUT `/api/tasks/:id`
-Updates the status of an existing task.
-- **Request Body**:
-  ```json
-  {
-    "status": "Completed"
-  }
-  ```
-- **Response**: `200 OK`
-
-### DELETE `/api/tasks/:id`
-Deletes a task by ID.
-- **Response**: `200 OK`
-
-## Assumptions Made
-
-- **Database**: The requirements mentioned MySQL or MongoDB. To provide a zero-configuration experience that works immediately after `npm install`, I used **SQLite**. It adheres to the same relational design requested (SQL table with `id`, `title`, `description`, `status`, `created_at`) but removes the need for the evaluator to have a local MySQL server installed.
-- **Advanced Features**: Since this is the base version, JWT Authentication, Pagination, Search, and Dashboard stats are excluded to ensure a stable and straightforward submission.
-- **Styling**: Used **Tailwind CSS** as the CSS framework to deliver a modern, visually stunning, and responsive UI.
-
-## GitHub Submission
-
-To push this project to your own GitHub repository:
+## Running Unit Tests
+To run the automated backend tests:
 ```bash
-git remote add origin https://github.com/yourusername/project-management-portal.git
-git branch -M main
-git push -u origin main
+cd backend
+npm test
 ```
